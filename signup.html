@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up - Brand</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header-row">
+                <i class="fas fa-chevron-left back-arrow" onclick="location.href='index.html'"></i>
+                <h1 class="auth-title">Sign up</h1>
+            </div>
+
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="full-name">Full name<span>*</span></label>
+                    <input type="text" id="full-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email<span>*</span></label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password<span>*</span></label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" required>
+                        <i class="far fa-eye-slash password-toggle" id="toggle-password"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password<span>*</span></label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirm-password" required>
+                        <i class="far fa-eye-slash password-toggle" id="toggle-confirm"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-gradient" style="margin-top: 30px;">Sign up</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html" style="color: var(--primary-color); font-weight: 600;">Log in</a>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="script.js?v=3"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('signup-form');
+            
+            const setupToggle = (toggleId, inputId) => {
+                const toggle = document.getElementById(toggleId);
+                const input = document.getElementById(inputId);
+                if (toggle && input) {
+                    toggle.addEventListener('click', () => {
+                        const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                        input.setAttribute('type', type);
+                        toggle.classList.toggle('fa-eye');
+                        toggle.classList.toggle('fa-eye-slash');
+                    });
+                }
+            };
+
+            setupToggle('toggle-password', 'password');
+            setupToggle('toggle-confirm', 'confirm-password');
+
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const password = document.getElementById('password').value;
+                    const confirm = document.getElementById('confirm-password').value;
+                    if (password !== confirm) {
+                        toast('Passwords do not match!');
+                        return;
+                    }
+                    toast('Registration successful! Please sign in.');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
